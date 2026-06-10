@@ -1,0 +1,23 @@
+services:
+  zone1:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: mmo-zone1
+    ports:
+      - "7777:7777/udp"
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: mmo-db
+    environment:
+      POSTGRES_DB: mmo
+      POSTGRES_USER: mmo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  dbdata:
