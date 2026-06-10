@@ -6,6 +6,19 @@ services:
     container_name: mmo-zone1
     ports:
       - "7777:7777/udp"
+    environment:
+      PERSIST_URL: http://persist:8080
+    depends_on:
+      - persist
+    restart: unless-stopped
+
+  persist:
+    build: ./persist
+    container_name: mmo-persist
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    depends_on:
+      - db
     restart: unless-stopped
 
   db:
